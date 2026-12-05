@@ -35,15 +35,20 @@ Define a function
 $$
 \phi(k) = 
 \begin{cases}
-\frac{f(x + k) - f(x)}{k} & \text{if } k \neq 0 \\
-f'(x) & \text{if } k = 0
+\frac{f(g(t) + k) - f(g(t))}{k} & \text{if } k \neq 0 \\
+f'(g(t)) & \text{if } k = 0
 \end{cases}
 $$
-Where $ x = g(t)$.
+
+To provide an idea of how this function will be used:
+- $\phi(k)$ takes the place of the left fraction in equation (1).
+- $\phi(k)$ evaluates the derivative $f'(g(t))$ as $k \rightarrow 0$.
+- $k$ plays the role of the derivative's denominator, and will be set equal to $g(t+h) - g(t)$.
+- In the case where $g(t+h) - g(t) = 0$, which was problematic for our naive proof, $\phi(k)$ is still defined and continuous.
 
 **Continuity of $\phi(k)$ at 0:**
-- Assume $f'(x)$ exists ($f$ is differentiable at $x$)
-- Then by definition of derivative, $\lim_{k \rightarrow 0} \frac{f(x + k) - f(x)}{k} = f'(x)$
+- Assume $f'(g(t))$ exists ($f$ is differentiable at $g(t)$)
+- Then by definition of derivative, $\lim_{k \rightarrow 0} \frac{f(g(t) + k) - f(g(t))}{k} = f'(g(t))$
 - Substituting our definition for $\phi$, this implies $\lim_{k \rightarrow 0} \phi(k) = \phi(0)$, thus making $\phi$ continuous at 0.
 
 #### 2. Using $\phi$
@@ -52,7 +57,7 @@ $$
 \phi(g(t + h) - g(t)) = 
 \begin{cases}
 \frac{f(g(t + h)) - f(g(t))}{g(t+h) - g(t)} & \text{if } g(t+h) - g(t) \neq 0 \\
-f'(x) & \text{if } g(t+h) - g(t) = 0 \\
+f'(g(t)) & \text{if } g(t+h) - g(t) = 0 \\
 \end{cases}
 $$
 Then, for both cases,
@@ -81,10 +86,6 @@ $$
 = \phi(0) \cdot \lim_{h \rightarrow 0} \frac{g(t+h) - g(t)}{h}
 $$
 By definition, this equals:
-$$
-= f'(x) g'(t)
-$$
-Substituting $x = g(t)$, this is
 $$
 \boxed{
 f'(g(t))g'(t)}
