@@ -12,9 +12,9 @@ $$
 \frac{dy}{dt} = \frac{dy}{dx} \frac{dx}{dt}
 $$
 
-$\frac{dy}{dt}$ is a function of $t$, we can write the function evaluated at a point $t$ as:
+Since $\frac{dy}{dt}$ is a function of $t$, we can write the function evaluated at a point $t$ as:
 $$
-\frac{dy}{dt} \big|_t = \frac{dy}{dx} \big|_{x(t)} \frac{dx}{dt}\big|_{t}
+\frac{dy}{dt} (t) = \frac{dy}{dx}\left(x(t)\right) \frac{dx}{dt}(t)
 $$
 
 
