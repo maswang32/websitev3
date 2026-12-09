@@ -13,24 +13,43 @@ $$
 $$
 
 ## Proof
+### Special 'Non-zero' Case
+Let us consider the case where $g(t+h) - g(t)$ is always nonzero when $h$ is in a neighborhood around $0$. This case allows us to state the proof more cleanly.
 
-### Naive Proof
-We would like to say something like:
+Formally, there exists some $\epsilon > 0$, such that $h \in (-\epsilon, \epsilon) \setminus \{ 0 \} \Rightarrow g(t+h) - g(t) \neq 0$.
+
+Then we can write
 $$
 (f \circ g)'(t) = \lim_{h \rightarrow 0}\frac{f(g(t + h)) - f(g(t))}{h}
 $$
 $$
 = \lim_{h \rightarrow 0}\frac{f(g(t + h)) - f(g(t))}{g(t+h) - g(t)} \cdot \frac{g(t+h) - g(t)}{h} \tag{1}
 $$
+We can write this as the product of limits as long as both exist, which we will show to be the case.
+$$
+= \lim_{h \rightarrow 0}\frac{f(g(t + h)) - f(g(t))}{g(t+h) - g(t)} \cdot \lim_{h \rightarrow 0} \frac{g(t+h) - g(t)}{h}
+$$
+Let $k = g(t + h) - g(t)$. Then we have 
+$$
+= \lim_{h \rightarrow 0}\frac{f(g(t) + k) - f(g(t))}{k} \cdot \lim_{h \rightarrow 0} \frac{g(t+h) - g(t)}{h}
+$$
+As $h \rightarrow 0$, $k \rightarrow 0$ by continuity of $g(t + h) - g(t)$. So, we can write:
+$$
+= \lim_{k \rightarrow 0}\frac{f(g(t) + k) - f(g(t))}{k} \cdot \lim_{h \rightarrow 0} \frac{g(t+h) - g(t)}{h}
+$$
+By definition of derivative, we have that:
 $$
 = f'(g(t))g'(t)
 $$
-But, there may be cases where $g(t+h) - g(t)$ is zero for small values of $h$.
 
-To get around this, we define a function $\phi$ that takes the place of the left fraction in equation (1), and can be evaluated when $g(t+h) - g(t) = 0$.
+### The General Case
+We may not always be in the special case. Formally, it is possible that there exists **no** $\epsilon > 0$, such that $h \in (-\epsilon, \epsilon) \setminus \{ 0 \} \Rightarrow g(t+h) - g(t) \neq 0$.
 
-### Official Proof
-#### 1. Defining $\phi$
+In this case, the left fraction $ \frac{f(g(t + h)) - f(g(t))}{g(t+h) - g(t)} $ in equation (1) is not always defined.
+
+To get around this, we define an auxilary function that takes the place of this left fraction.
+
+#### Auxilary Function $\phi$
 Define a function
 $$
 \phi(k) = 
@@ -40,19 +59,8 @@ f'(g(t)) & \text{if } k = 0
 \end{cases}
 $$
 
-To provide an idea of how this function will be used:
-- $\phi(k)$ takes the place of the left fraction in equation (1).
-- $\phi(k)$ evaluates the derivative $f'(g(t))$ as $k \rightarrow 0$.
-- $k$ plays the role of the derivative's denominator, and will be set equal to $g(t+h) - g(t)$.
-- In the case where $g(t+h) - g(t) = 0$, which was problematic for our naive proof, $\phi(k)$ is still defined and continuous.
 
-**Continuity of $\phi(k)$ at 0:**
-- Assume $f'(g(t))$ exists ($f$ is differentiable at $g(t)$)
-- Then by definition of derivative, $\lim_{k \rightarrow 0} \frac{f(g(t) + k) - f(g(t))}{k} = f'(g(t))$
-- Substituting our definition for $\phi$, this implies $\lim_{k \rightarrow 0} \phi(k) = \phi(0)$, thus making $\phi$ continuous at 0.
-
-#### 2. Using $\phi$
-Now let's substitute in $k = g(t+h) - g(t)$ into $\phi(k)$:
+Observe that 
 $$
 \phi(g(t + h) - g(t)) = 
 \begin{cases}
@@ -60,20 +68,26 @@ $$
 f'(g(t)) & \text{if } g(t+h) - g(t) = 0 \\
 \end{cases}
 $$
-Then, for both cases,
-$$
-\phi(g(t + h) - g(t)) \cdot (g(t+h) - g(t)) = f(g(t + h)) - f(g(t))
-$$
-#### 3. Returning to the proof
+
+Which is equal to the left fraction when $g(t + h) - g(t) = 0$, and equal to $f'(g(t))$ otherwise.
+
+Also, observe that $\phi(k)$ is continuous at $k=0$: 
+1. Assume that $f'(g(t))$ exists.
+2. By definition of derivative, $\lim_{k \rightarrow 0} \frac{f(g(t) + k) - f(g(t))}{k} = f'(g(t))$
+3. By definition of $\phi$, this implies that $\lim_{k \rightarrow 0} \phi(k) = \phi(0)$, thus making $\phi$ equal to its limit (and thus continuous) at 0.
+
+#### Proof - The General Case
 Returning to our expression for the derivative:
 $$
 (f \circ g)'(t) = \lim_{h \rightarrow 0}\frac{f(g(t + h)) - f(g(t))}{h}
 $$
-Substituting in:
+Inserting $\phi(g(t+h) - g(t))$ for where the left fraction would be:
 $$
-= \lim_{h \rightarrow 0} \frac{\phi(g(t + h) - g(t)) \cdot (g(t+h) - g(t))}{h}
+= \lim_{h \rightarrow 0} \phi(g(t + h) - g(t)) \cdot \frac{g(t+h) - g(t)}{h}
 $$
-Now we will split it up into the product of two limits, assuming (and later showing) that both of them exist:
+In the previous step, you can verify that $f(g(t + h)) - f(g(t)) = \phi(g(t + h) - g(t)) \cdot (g(t+h) - g(t))$.
+
+Splitting up into the product of two limits, later showing that both of them exist:
 $$
 = \lim_{h \rightarrow 0} \phi(g(t + h) - g(t)) \cdot \lim_{h \rightarrow 0} \frac{g(t+h) - g(t)}{h}
 $$
