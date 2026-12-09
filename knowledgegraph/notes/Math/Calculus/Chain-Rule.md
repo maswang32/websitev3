@@ -12,6 +12,12 @@ $$
 \frac{dy}{dt} = \frac{dy}{dx} \frac{dx}{dt}
 $$
 
+$\frac{dy}{dt}$ is a function of $t$, we can write the function evaluated at a point $t$ as:
+$$
+\frac{dy}{dt} \big|_t = \frac{dy}{dx} \big|_{x(t)} \frac{dx}{dt}\big|_{t}
+$$
+
+
 ## Proof
 ### Special 'Non-zero' Case
 Let us consider the case where $g(t+h) - g(t)$ is always nonzero when $h$ is in a neighborhood around $0$. This case allows us to state the proof more cleanly.
