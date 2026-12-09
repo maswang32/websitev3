@@ -41,7 +41,7 @@ $$
 $$
 = \left\lVert \frac{  \mathbf{f}(\mathbf{a} + h\mathbf{e}_j) - \mathbf{f}(\mathbf{a})}{h} - \mathbf{T}(\mathbf{e_j})\right\rVert
 $$
-As $h \rightarrow 0$, we have that $\mathbf{x} \rightarrow \mathbf{a}$. This requires, by the definition of multivariable differentiability: 
+As $h \rightarrow 0$, we have that $\mathbf{x} \rightarrow \mathbf{a}$. This requires, by the definition of multivariable differentiability, that the following limit go to zero:
 
 $$
 \lim_{h \rightarrow 0} \left\lVert \frac{  \mathbf{f}(\mathbf{a} + h\mathbf{e}_j) - \mathbf{f}(\mathbf{a})}{h} - \mathbf{T}(\mathbf{e_j})\right\rVert = 0
@@ -65,6 +65,5 @@ With the last equality following since $\mathbf{T}(\mathbf{e}_j)$ is the $jth$ c
 This proves directly (3): $\mathbf{T}_{ij} = \frac{\partial \mathbf{f}_i}{\partial \mathbf{x}_j}(\mathbf{a})$. It follows that 
 1. $\mathbf{T}$ is unique (it is equal to the partial of the $ith$ output with respect to the $jth$ input)
 2. The partial derivatives of $\mathbf{f}$ at $\mathbf{a}$ exist (they are equal to the entries of $\mathbf{T}$)
-
 
 Last Reviewed: 12/8/2026
