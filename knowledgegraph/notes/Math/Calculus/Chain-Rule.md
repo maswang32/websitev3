@@ -157,7 +157,7 @@ In general, this is true for all chain rules, when we chain long expressions of 
 ## Definition / Total Derivative
 The multivariate chain rule combines the multiplicative aspect of the chain rule with another idea called the **Total Derivative**. The setup is that we have a function $f$ with multiple inputs. These inputs depend on a variable $t$:
 $$
-f(x(t), y(t)) \tag{2}
+f(x(t), y(t))
 $$
 The idea is that we must consider all of the ways $t$ can influence $f$, and sum across them:
 $$
@@ -169,57 +169,135 @@ $$
 \frac{d}{dt} f(x_1(t), \ldots , x_d(t)) = \frac{df}{dx_1} \frac{dx_1}{dt} + \cdots + \frac{df}{dx_d} \frac{dx_d}{dt}
 $$
 
-ABOVE HERE IS GOLDEN
-
 ## Proof
-We will prove the case where $f$ has two inputs.
+### Part 1 - Getting the Expression
+The expression for the derivative is:
+$$
+\frac{df}{dt} = \lim_{h\rightarrow 0} \frac{f(\mathbf{x}(t + h)) - f(\mathbf{x}(t))}{h}
+$$
+Where $\mathbf{x}(t) = \left[x_1(t), \ldots, x_d(t) \right]$.
 
-By definition, the derivative of $f$ with respect to $t$ is
+Now let us rewrite this as:
 $$
-\frac{df}{dt} = \lim_{h \rightarrow 0} \frac{f(x(t+h), y(t+h)) - f(x(t), y(t))}{h}
-$$
-$$
-= \lim_{h \rightarrow 0} \left[ \frac{f(x(t+h), y(t+h)) - f(x(t + h), y(t))}{h} + \frac{f(x(t+h), y(t)) - f(x(t), y(t))}{h} \right]
-$$
-$$
-= \lim_{h \rightarrow 0}\frac{f(x(t+h), y(t+h)) - f(x(t + h), y(t))}{h} + \lim_{h \rightarrow 0}\frac{f(x(t+h), y(t)) - f(x(t), y(t))}{h}
-$$
-$f$ is a function of two inputs. We can define a single variable functions from $\mathbb{R} \rightarrow \mathbb{R}$, resulting from fixing the first input at $x=x(t+h)$:
-$$
-f_{x=x(t+h)}(y) \triangleq f(x(t+h), y)
-$$
-Similarly, we can define
-$$
-f_{y=y(t)}(x) \triangleq f(x, y(t))
-$$
-The motivation for this is to apply the single-variable chain rule to these functions. We can rewrite $\frac{df}{dt}$ as:
-$$
-= \lim_{h \rightarrow 0}\frac{f_{x=x(t+h)}(y(t+h)) - f_{x=x(t+h)}(y(t))}{h} + \lim_{h \rightarrow 0}\frac{f_{y=y(t)}(x(t+h)) - f_{y=y(t)}(x(t))}{h}
-$$
-
-### Lemma
-$$
-\lim_{h \rightarrow 0}\frac{f_{x=x(t+h)}(y(t+h)) - f_{x=x(t+h)}(y(t))}{h} = \lim_{h \rightarrow 0}\frac{f_{x=x(t)}(y(t+h)) - f_{x=x(t)}(y(t))}{h} 
+\lim_{h\rightarrow 0} \frac{Df(\mathbf{v}) - \epsilon}{h}
 $$
 Where
+- $\mathbf{v} = \mathbf{x}(t + h) - \mathbf{x}(t)$
+- $Df$ is the derivative of $f$ at $\mathbf{x}(t)$, as defined in our notes on derivatives.
+- An scalar error term $\epsilon = Df(\mathbf{v}) - \left[f\left(\mathbf{x}(t + h)\right)- f\left(\mathbf{x}(t)\right)\right] $
+
+We can expand this into two terms:
 $$
-f_{x=x(t)}(y) \triangleq f(x(t), y)
+\lim_{h\rightarrow 0} \frac{Df(\mathbf{v})}{h} -
+\lim_{h\rightarrow 0} \frac{\epsilon}{h}
 $$
-We use an epsilon-delta proof. Given $\epsilon$, find $\delta$ such that 
-$$|h - 0| < \delta \Rightarrow $$
+$Df(\mathbf{v})$ is a matrix-vector multiplication, and we can write it as such:
 $$
-\left| \frac{f_{x=x(t+h)}(y(t+h)) - f_{x=x(t+h)}(y(t))}{h} - L\right| < \epsilon
+\lim_{h\rightarrow 0} \frac{Df_1 v_1 + \cdots + Df_d v_d}{h} -
+\lim_{h\rightarrow 0} \frac{\epsilon}{h}
+$$
+Now from the theorem in our notes on multivariate derivatives, $Df$ is the matrix of partial derivatives. Therefore, we can write:
+$$
+\lim_{h\rightarrow 0} \frac{\frac{df}{dx_1}v_1 + \cdots + \frac{df}{dx_d}v_d}{h} -
+\lim_{h\rightarrow 0} \frac{\epsilon}{h}
 $$
 $$
-\left| \frac{\left[f_{x=x(t+h)}(y(t+h)) - f_{x=x(t)}(y(t+h))\right] - \left[f_{x=x(t+h)}(y(t)) - f_{x=x(t)}(y(t))\right]}{h} + \frac{f_{x=x(t)}(y(t+h)) - f_{x=x(t)}(y(t))}{h} - L\right| < \epsilon
+= \lim_{h\rightarrow 0} \frac{df}{dx_1}\frac{v_1}{h} + \cdots + \lim_{h\rightarrow 0}\frac{df}{dx_d}\frac{v_d}{h} -
+\lim_{h\rightarrow 0} \frac{\epsilon}{h}
+$$
+$$
+= \lim_{h\rightarrow 0} \frac{df}{dx_1}\frac{x_1(t+h) - x_1(t)}{h} + \cdots + \lim_{h\rightarrow 0}\frac{df}{dx_d}\frac{x_d(t+h) - x_d(t)}{h} -
+\lim_{h\rightarrow 0} \frac{\epsilon}{h}
 $$
 
+$$
+= \frac{df}{dx_1}\lim_{h\rightarrow 0} \frac{x_1(t+h) - x_1(t)}{h} + \cdots + \frac{df}{dx_d}\lim_{h\rightarrow 0}\frac{x_d(t+h) - x_d(t)}{h} -
+\lim_{h\rightarrow 0} \frac{\epsilon}{h}
+$$
+By the single-variable definition of a derivative, this is:
+$$
+\boxed{
+\frac{df}{dt} = \frac{df}{dx_1}\frac{dx_1}{dt} + \cdots + \frac{df}{dx_d}\frac{dx_d}{dt} -
+\lim_{h\rightarrow 0} \frac{\epsilon}{h}}
+$$
+The expression is in the form that we want, except for the error term on the right. To complete the proof, it suffices to show that this error term goes to zero.
+
+### Part 2 - Proving the Error Term goes to Zero
+
+#### a - Motivation
+We want to do something like this:
+$$
+\lim_{h \rightarrow 0} \frac{\epsilon}{\lVert \mathbf{v} \rVert} \frac{\lVert \mathbf{v} \rVert}{h}
+$$
+And argue that the left term goes to zero by the definition of the multivariate derivative, and that the right term is something finite. However, $\lVert \mathbf{v} \rVert$ may be 0. So, as in the single-variable case, we employ an auxilary function.
+
+#### b - Defining an auxilary function
+$$
+\phi(h) =
+\begin{cases}
+\frac{\epsilon}{\lVert \mathbf{x}(t + h) - \mathbf{x}(t) \rVert} & \text{if } \lVert \mathbf{x}(t + h) - \mathbf{x}(t) \rVert \neq 0 \\
+0 & \text{if } \lVert {x}(t + h) - \mathbf{x}(t) \rVert = 0
+\end{cases}
+$$
+
+#### c - Writing the error term using the auxilary function
+Now:
+$$
+\frac{\epsilon}{h} = \phi(h) \frac{\lVert \mathbf{x}(t + h) - \mathbf{x}(t) \rVert}{h} 
+$$
+**Observe that this equality holds:**
+- If $\lVert \mathbf{x}(t + h) - \mathbf{x}(t) \rVert \neq 0$, the fractions cancel.
+- If $\lVert \mathbf{x}(t + h) - \mathbf{x}(t) \rVert = 0$:
+    - The left-hand side equals zero since $\epsilon = 0$, which we can observe from the definition of $\epsilon$.
+    - The right-hand side equals zero since $\phi(h) = 0$ by definition, and the norm is equal to zero.
+
+#### d - Showing the error term goes to zero
+Taking the limit of both sides, we have that
+$$
+\lim_{h \rightarrow 0} \frac{\epsilon}{h} =  \lim_{h \rightarrow 0}\phi(h) \frac{\lVert \mathbf{x}(t + h) - \mathbf{x}(t) \rVert}{h} 
+$$
+
+Let us show that the right limit equals zero.
+
+**i) Showing the left term is zero**
+
+Observe that $\lim_{h \rightarrow 0} \phi(h) = 0$:
+- In $\phi$'s first case, $\phi(h) \rightarrow 0$ by the definition of multivariable differentiability.
+- In $\phi$'s second case, $\phi(h) = 0$ by definition.
+
+**ii) Showing the right term is finite**
+
+$$
+\lim_{h \rightarrow 0} \frac{\lVert \mathbf{x}(t + h) - \mathbf{x}(t) \rVert}{h}$$
+$$
+= \lim_{h \rightarrow 0} \left\lVert \frac{ \mathbf{x}(t + h) - \mathbf{x}(t)}{h} \right\rVert$$
+$$
+= \lim_{h \rightarrow 0} \sqrt{\sum_{i=1}^d \left(\frac{ \mathbf{x}_i(t + h) - \mathbf{x}_i(t)}{h}\right)^2}
+$$
+$$
+= \sqrt{\sum_{i=1}^d  \left(\lim_{h \rightarrow 0}\frac{ \mathbf{x}_i(t + h) - \mathbf{x}_i(t)}{h}\right)^2}
+$$
+$$
+= \sqrt{\sum_{i=1}^d  \left(\frac{d x_i}{d t}\right)^2}
+$$
+Which is finite.
+
+Thus, 
+$$
+\lim_{h \rightarrow 0} \frac{\epsilon}{h} =  \lim_{h \rightarrow 0}\phi(h) \frac{\lVert \mathbf{x}(t + h) - \mathbf{x}(t) \rVert}{h} = 0
+$$
+and we have shown that the error term goes to zero.
 
 
+ABOVE HERE IS GOOD
 
 
 ## Intuition behind the Law of Total Derivative.
-Let us look at equation (2).
+Let us look at this equation:
+$$
+f(x(t), y(t))
+$$
+The derivative of $f$ at $t$ is supposed to approximate the change in $f$ given a unit change in $t$.
 
 One intuitive way to compute the derivative of $f$ at $t$:
 
