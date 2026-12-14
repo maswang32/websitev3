@@ -289,10 +289,12 @@ $$
 and we have shown that the error term goes to zero.
 
 
-ABOVE HERE IS GOOD
 
 
 ## Intuition behind the Law of Total Derivative.
+
+### Explanation 1: Linearize, then move one unit.
+
 Let us look at this equation:
 $$
 f(x(t), y(t))
@@ -301,7 +303,9 @@ The derivative of $f$ at $t$ is supposed to approximate the change in $f$ given 
 
 One intuitive way to compute the derivative of $f$ at $t$:
 
-1. Linearize all functions in the equation, make them affine functions around $t$'s representation in different input domains.
+1. Linearize all functions in the equation, replace with affine approximations $f_{\text{aff}}, x_{\text{aff}}, y_{\text{aff}}$.
+
+2. These affine approximations are centered around around $t$'s representation in different input domains.
 
     a. We linearize $x(t)$ and $y(t)$ around $t$
     
@@ -309,11 +313,19 @@ One intuitive way to compute the derivative of $f$ at $t$:
 
 2. Move one unit in $t$
 
-3. See how much that affects $f_{\text{aff}}$
+3. See how much that affects $f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))$.
 
-Then we make the argument that locally $x(t)$, $y(t)$, and $f$ are all affine, because any function with a derivative is locally affine. Or at least, the derivative of $f$ at $t$ should be the same as the derivative of its affine approximation around $t$.
+$f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))$ is a composition of affine functions, and thus affine. Therefore, the change in $f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))$ divided by the change in $t$ is constant. Moving $t$ by one unit and observing the change on the output side computes this constant ratio.
 
+This ratio is also the derivative of $f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))$ with respect to $t$, which is defined as the change in the output divided by the change in $t$ as $t$ gets small.
 
+Thus, this will give us the derivative of $f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))$.
+
+Then we argue that locally $x(t)$, $y(t)$, and $f$ are all affine, because any function with a derivative is locally affine, so computing the derivative of $f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))$ is the same as computing the derivative of $f(x(t), y(t))$.
+
+ABOVE HERE IS GOLDEN
+
+### Explanation 2: Linearize, then move one unit.
 
 
 Looking closer:
@@ -371,25 +383,6 @@ $$
 $$
 We have increased the input $t$ by $h$, and the output has increased by $ \frac{df}{dx}\frac{dx}{dt} h + \frac{df}{dy}  \frac{dy}{dt} h$. We can therefore say that the derivative is $\frac{df}{dx}\frac{dx}{dt} + \frac{df}{dy}  \frac{dy}{dt}$.
 
-
-
-
-# Orarni
-Now, we compute the derivative:
-$$
-\frac{df}{dt} = \lim_{h \rightarrow 0} \frac{f\left(x(t+h), y(t+h)\right) - f\left(x(t), y(t)\right)}{h}
-$$
-Substituting Equation (2) in:
-$$
-= \lim_{h \rightarrow 0} \frac{f\left(x(t), y(t) \right) +  \frac{df}{dx}\frac{dx}{dt} h + \frac{df}{dy}  \frac{dy}{dt} h - f\left(x(t), y(t)\right)}{h}
-$$
-$$
-= \lim_{h \rightarrow 0} \frac{\frac{df}{dx}\frac{dx}{dt} h + \frac{df}{dy}  \frac{dy}{dt} h}{h}
-$$
-$$
-\boxed{
-\frac{df}{dx}\frac{dx}{dt} + \frac{df}{dy}  \frac{dy}{dt}}
-$$
 
 ## Connection to Neural Networks
 If we imagine computing $f$ as a computation graph, and imagine computing the derivative of $f$ with respect to $t$ through backpropogation, we must sum the contributions from both paths from $f$ to $t$. In other words, if we broadcast something (e.g. $t$) in the forward pass, we must sum in the backward pass.
