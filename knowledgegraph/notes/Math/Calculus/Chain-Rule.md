@@ -289,76 +289,108 @@ $$
 and we have shown that the error term goes to zero.
 
 
+ABOVE HERE IS GOOD
+
+## Intuition behind the Law of Total Derivative
+
+### 1. Using Affine Approximations
 
 
-## Intuition behind the Law of Total Derivative.
+#### a - Approach
 
-### Explanation 1: Linearize, then move one unit.
+Consider 
 
-Let us look at this equation:
 $$
 f(x(t), y(t))
 $$
-The derivative of $f$ at $t$ is supposed to approximate the change in $f$ given a unit change in $t$.
 
 One intuitive way to compute the derivative of $f$ at $t$:
 
-1. Linearize all functions in the equation, replace with affine approximations $f_{\text{aff}}, x_{\text{aff}}, y_{\text{aff}}$.
+1. Linearize all functions in the equation:
+    - $f_{\text{aff}}$ is $f$ linearized around $x(t), y(t)$.
+    - $x_{\text{aff}}, y_{\text{aff}}$ are the functions $x$ and $y$ linearized around $t$.
 
-2. These affine approximations are centered around around $t$'s representation in different input domains.
+2. Move $t$ by one unit.
 
-    a. We linearize $x(t)$ and $y(t)$ around $t$
-    
-    b. We linearize $f$ around $(x(t), y(t))$.
+3. See how much that affects the output.
 
-2. Move one unit in $t$
+#### b - Justification
+The derivative of $f$ at $t$ is supposed to approximate the change in $f$ divided by the change in $t$ at a given point.
 
-3. See how much that affects $f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))$.
+For an affine function, this ratio is constant no matter how small or large ${\Delta t}$, and can be computed if we apply a unit change to $t$.
 
-$f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))$ is a composition of affine functions, and thus affine. Therefore, the change in $f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))$ divided by the change in $t$ is constant. Moving $t$ by one unit and observing the change on the output side computes this constant ratio.
+Also, $f$ and its affine approximation around the point $t$ will have the same derivative at the point $t$.
 
-This ratio is also the derivative of $f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))$ with respect to $t$, which is defined as the change in the output divided by the change in $t$ as $t$ gets small.
-
-Thus, this will give us the derivative of $f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))$.
-
-Then we argue that locally $x(t)$, $y(t)$, and $f$ are all affine, because any function with a derivative is locally affine, so computing the derivative of $f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))$ is the same as computing the derivative of $f(x(t), y(t))$.
-
-ABOVE HERE IS GOLDEN
-
-### Explanation 2: Linearize, then move one unit.
+Not justified: that the affine approximation of $f(t)$ is a composition of $f_{\text{aff}}$, $x_{\text{aff}}$, $y_{\text{aff}}$.
 
 
-Looking closer:
-1. When we linearize $x(t)$ and $y(t)$ and move one unit in $t$, it causes a change $(dx, dy)$ to the input of $f_{\text{aff}}$
 
-2. How does this affect $f$? We can think of measuring two displacements:
+#### c - Execution
 
-    $$
-    f\left(x(t) + dx, y(t) + dy\right) - f\left(x(t), y(t)\right) 
-    $$
-    $$
-    = d_1 + d_2
-    $$
-    Where
-    $$
-    d_1 = f\left(x(t) + dx, y(t) + dy\right) - f\left(x(t) + dx, y(t)\right)
-    $$
-    $$
-    d_2 = f\left(x(t) + dx, y(t)\right) - f\left(x(t), y(t)\right)
-    $$
-    
-In other words, we can think of the change in $f$ as the sum of two displacements: First, we move $x$ by $dx$, then we move $y$ by $dy$. We start at $f(x(t), y(t))$ and up at $f(x(t) + dx, y(t) + dx)$. We stop by $f\left(x(t) + dx, y(t)\right)$ along the way.
+Doing this:
+$$
+f_{\text{aff}}(x_{\text{aff}}(t+1), y_{\text{aff}}(t+1)) - f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))
+$$
+$$
+= f_{\text{aff}}(x_{\text{aff}}(t) + \frac{dx}{dt}, y_{\text{aff}}(t) + \frac{dy}{dt}) - f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))
+$$
+We see that a unit change in $t$ affects both inputs to $f_{\text{aff}}$.
+
+We can add and subtract a term to turn this difference into two differences:
+$$
+= \left[f_{\text{aff}}(x_{\text{aff}}(t) + \frac{dx}{dt}, y_{\text{aff}}(t) + \frac{dy}{dt})
+- f_{\text{aff}}(x_{\text{aff}}(t) + \frac{dx}{dt}, y_{\text{aff}}(t)) \right]
+$$
+$$
++ \left[f_{\text{aff}}(x_{\text{aff}}(t) + \frac{dx}{dt}, y_{\text{aff}}(t))
+- f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))\right]
+$$
+
+Since $f_{\text{aff}}$ is affine, the differences can be evaluated easily.
+
+In the first difference, we shift the y-input to $f_{\text{aff}}$ by $\frac{dy}{dt}$, resulting in a change of $\frac{df}{dy}\frac{dy}{dt}$. Due to the fact that $f_{\text{aff}}$ is affine, the change in $f_{\text{aff}}$ is independent of the value of the x-input, which happens to be $x_{\text{aff}}(t) + \frac{dx}{dt}$ instead of $x_{\text{aff}}(t)$.
+
+In the second difference, we shift the first input to $f_{\text{aff}}$ by $\frac{dx}{dt}$, resulting in a change of $\frac{df}{dx}\frac{dx}{dt}$.
+
+This results in an overall change in $f_{\text{aff}}$ of:
+$$
+= \frac{df}{dy}\frac{dy}{dt} + \frac{df}{dx}\frac{dx}{dt}
+$$
+Which is the derivative.
+
+#### d - Connnection to the Difference Property of Affine Functions
+As an illustrative step, we can rewrite the first difference: 
+$$
+\left[f_{\text{aff}}(x_{\text{aff}}(t) + \frac{dx}{dt}, y_{\text{aff}}(t) + \frac{dy}{dt})
+- f_{\text{aff}}(x_{\text{aff}}(t) + \frac{dx}{dt}, y_{\text{aff}}(t)) \right] = 
+$$
+$$
+\left[f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t) + \frac{dy}{dt})
+- f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t)) \right]
+$$
+Thus showing that 
+$$
+f_{\text{aff}}(x_{\text{aff}}(t) + \frac{dx}{dt}, y_{\text{aff}}(t) + \frac{dy}{dt}) - f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))
+$$
+$$
+= \left[f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t) + \frac{dy}{dt})
+- f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t)) \right]
+$$
+$$
++ \left[f_{\text{aff}}(x_{\text{aff}}(t) + \frac{dx}{dt}, y_{\text{aff}}(t))
+- f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))\right]
+$$
+In other words, that the two changes to the input to $f_{\text{aff}}$ can be summed on the output side instead of the input side, which is is the difference property of affine functions when the two difference vectors are $[\frac{dx}{dt}, 0]$ and $[0, \frac{dy}{dt}]$.
 
 
-3. However, since $f$ is affine (picture a plane), the slope of $f$ is the same everywhere: a change in $dx$ has the same effect on $f$ regardless of where $x$ and $y$ are, and same with $dy$. 
 
 
-### Rough Proof
+### 2. Using Perturbations
 Let us imagine perturbing $t$ by a small amount $h$.
 $$
 f(x(t + h), y(t + h))
 $$
-And let us see what happens to the output. We will eventually take the limit as $h \rightarrow 0$. This allows us to make some approximations, like functions being locally affine.
+And let us see what happens to the output. $h$ is very small, which allows us to make some approximations, like functions being locally affine.
 
 First, on $x(t)$ and $y(t)$ side. If $h$ is small, we can make the approximations:
 $$
@@ -374,9 +406,11 @@ $$
 f\left(x(t + h), y(t + h)\right) \approx
 f\left(x(t) + \frac{dx}{dt} h, y(t) +  \frac{dy}{dt} h \right)
 $$
-Now 
 $$
-= f\left(x(t), y(t) +  \frac{dy}{dt} h \right) +  \frac{df}{dx}\frac{dx}{dt} h
+\approx f\left(x(t), y(t) +  \frac{dy}{dt} h \right) +  \frac{df}{dx}\big|_{y = y(t) + \frac{dy}{dt} h}\frac{dx}{dt} h
+$$
+$$
+\approx f\left(x(t), y(t) +  \frac{dy}{dt} h \right) +  \frac{df}{dx}\big|_{y = y(t)}\frac{dx}{dt} h
 $$
 $$
 = f\left(x(t), y(t) \right) +  \frac{df}{dx}\frac{dx}{dt} h + \frac{df}{dy}  \frac{dy}{dt} h
