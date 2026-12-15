@@ -304,7 +304,7 @@ $$
 One intuitive way to compute the derivative of $f$ at $t$:
 
 1. Linearize all functions in the equation:
-    - $f_{\text{aff}}$ is $f$ linearized around $x(t), y(t)$.
+    - $f_{\text{aff}}$ is $f$ linearized around $\left(x(t), y(t)\right)$.
     - $x_{\text{aff}}, y_{\text{aff}}$ are the functions $x$ and $y$ linearized around $t$.
 
 2. Move $t$ by one unit.
@@ -312,13 +312,13 @@ One intuitive way to compute the derivative of $f$ at $t$:
 3. See how much that affects the output.
 
 #### b - Justification
-The derivative of $f$ at $t$ is supposed to approximate the change in $f$ divided by the change in $t$ at a given point.
+The derivative of $f$ at $t$ is supposed to approximate the change in $f$ divided by the change in $t$ at a given point, when $\Delta t$ is very small (approaching zero).
 
 For an affine function, this ratio is constant no matter how small or large ${\Delta t}$, and can be computed if we apply a unit change to $t$.
 
 Also, $f$ and its affine approximation around the point $t$ will have the same derivative at the point $t$.
 
-Not justified: that the affine approximation of $f(t)$ is a composition of $f_{\text{aff}}$, $x_{\text{aff}}$, $y_{\text{aff}}$.
+Not justified: that the affine approximation of $f$ as a function of $t$ is a composition of $f_{\text{aff}}$, $x_{\text{aff}}$, $y_{\text{aff}}$.
 
 
 
@@ -365,6 +365,7 @@ $$
 \left[f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t) + \frac{dy}{dt})
 - f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t)) \right]
 $$
+Which is justified by the difference property of affine functions, mentioned in our notes on affine functions.
 Thus showing that 
 $$
 f_{\text{aff}}(x_{\text{aff}}(t) + \frac{dx}{dt}, y_{\text{aff}}(t) + \frac{dy}{dt}) - f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))
@@ -377,7 +378,7 @@ $$
 + \left[f_{\text{aff}}(x_{\text{aff}}(t) + \frac{dx}{dt}, y_{\text{aff}}(t))
 - f_{\text{aff}}(x_{\text{aff}}(t), y_{\text{aff}}(t))\right]
 $$
-In other words, that the two changes to the input to $f_{\text{aff}}$ can be summed on the output side instead of the input side, which is is the difference property of affine functions when the two difference vectors are $[\frac{dx}{dt}, 0]$ and $[0, \frac{dy}{dt}]$.
+In other words, that the two changes to the input to $f_{\text{aff}}$ can be summed on the output side instead of the input side, which is the superposition property of affine functions when the two difference vectors are $[\frac{dx}{dt}, 0]$ and $[0, \frac{dy}{dt}]$.
 
 
 
@@ -389,7 +390,7 @@ f(x(t + h), y(t + h))
 $$
 And let us see what happens to the output. $h$ is very small, which allows us to make some approximations, like functions being locally affine.
 
-First, on $x(t)$ and $y(t)$ side. If $h$ is small, we can make the approximations:
+First, on the $x(t)$ and $y(t)$ side. If $h$ is small, we can make the approximations:
 $$
 x(t + h) \approx x(t) + \frac{dx}{dt} h
 $$
@@ -417,3 +418,5 @@ We have increased the input $t$ by $h$, and the output has increased by $ \frac{
 
 ## Connection to Neural Networks
 If we imagine computing $f$ as a computation graph, and imagine computing the derivative of $f$ with respect to $t$ through backpropogation, we must sum the contributions from both paths from $f$ to $t$. In other words, if we broadcast something (e.g. $t$) in the forward pass, we must sum in the backward pass.
+
+Last Reviewed: 12/14/2026
