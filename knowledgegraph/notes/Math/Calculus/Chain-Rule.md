@@ -22,7 +22,7 @@ $$
 ### Special 'Non-zero' Case
 Let us consider the case where $g(t+h) - g(t)$ is always nonzero when $h$ is in a neighborhood around $0$. This case allows us to state the proof more cleanly.
 
-Formally, there exists some $\epsilon > 0$, such that $h \in (-\epsilon, \epsilon) \setminus \{ 0 \} \Rightarrow g(t+h) - g(t) \neq 0$.
+Formally, suppose there exists some $\epsilon > 0$, such that $h \in (-\epsilon, \epsilon) \setminus \{ 0 \} \Rightarrow g(t+h) - g(t) \neq 0$.
 
 Then we can write
 $$
@@ -82,7 +82,7 @@ Also, observe that $\phi(k)$ is continuous at $k=0$:
 2. By definition of derivative, $\lim_{k \rightarrow 0} \frac{f(g(t) + k) - f(g(t))}{k} = f'(g(t))$
 3. By definition of $\phi$, this implies that $\lim_{k \rightarrow 0} \phi(k) = \phi(0)$, thus making $\phi$ equal to its limit (and thus continuous) at 0.
 
-#### Proof - The General Case
+#### Proof Body - The General Case
 Returning to our expression for the derivative:
 $$
 (f \circ g)'(t) = \lim_{h \rightarrow 0}\frac{f(g(t + h)) - f(g(t))}{h}
@@ -147,7 +147,7 @@ In fact, the linearity of derivatives is a special case of the chain rule where 
 ### Same Point, Different Input Domains
 The two derivative functions in the chain rule are essentially being evaluated at the same point, just translated between different input domains. 
 
-In the examples above, we evaluate derivatives at time $t$ and position $x(t)$.
+For instance, in the examples above, we evaluate derivatives at time $t$ and position $x(t)$.
 
 In general, this is true for all chain rules, when we chain long expressions of composed functions together, and when we use the multivariate chain rule.
 
@@ -198,7 +198,7 @@ $$
 $$
 Now from the theorem in our notes on multivariate derivatives, $Df$ is the matrix of partial derivatives. Therefore, we can write:
 $$
-\lim_{h\rightarrow 0} \frac{\frac{df}{dx_1}v_1 + \cdots + \frac{df}{dx_d}v_d}{h} -
+=\lim_{h\rightarrow 0} \frac{\frac{df}{dx_1}v_1 + \cdots + \frac{df}{dx_d}v_d}{h} -
 \lim_{h\rightarrow 0} \frac{\epsilon}{h}
 $$
 $$
@@ -287,9 +287,6 @@ $$
 \lim_{h \rightarrow 0} \frac{\epsilon}{h} =  \lim_{h \rightarrow 0}\phi(h) \frac{\lVert \mathbf{x}(t + h) - \mathbf{x}(t) \rVert}{h} = 0
 $$
 and we have shown that the error term goes to zero.
-
-
-ABOVE HERE IS GOOD
 
 ## Intuition behind the Law of Total Derivative
 
