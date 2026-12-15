@@ -1,19 +1,24 @@
-# Difference Property of Affine Functions
+# Difference Properties of Affine Functions
 
-In an affine function, a change on the input side always results in the same change on the output side, regardless what the original input is. This follows from the fact that the slope/derivative of an affine function is the same everywhere (regardless of the input at which the slope/derivative is computed).
+## Property 1 - Difference Property of Affine Functions
+In an affine function, a change on the input side always results in the same change on the output side, regardless what the starting input is.
 
-## Linear Functions
+This follows from the fact that the slope/derivative of an affine function is the same everywhere (regardless of the input at which the slope/derivative is computed).
+
+
+## Property 2 - Superposition of Differences in Affine Functions
+### Linear Functions - Superposition Property
 
 One key property of linear functions is superposition. If $g$ is linear, then $g(x+y) = g(x) + g(y)$. In other words, for a linear function, summing on the input side is the same as summing on the output side.
 
-## Affine Functions
+### Relation to Affine Functions
 Now suppose a function $k(x)$ is affine. Then $k(x) - k(0)$ is a linear function in $x$ that follows the superposition property. In an equation:
 $$
 k(x + y) - k(0) = k(x) - k(0) + k(y) - k(0)
 $$
 
 
-## Proving the Difference Property of Affine Functions
+### Proving the Superposition of Differences Property of Affine Functions
 Since $k - k(0)$ is linear, we have that:
 
 $$
@@ -46,7 +51,7 @@ In words, suppose we have a an affine function $k$ evaluated at a point $c$. The
 
 In short, for an affine function, summing two changes on the input side is the same as summing their changes on the output side. This parallels the superposition property for linear functions.
 
-## Alternative Argument Based on Derivatives
+### Alternative Argument Based on Derivatives
 This property also results from the fact that the slope/derivative of an affine function is the same everywhere. We can write
 $$
 k(c + x + y) - k(c) = \left[k(c + x + y) - k(c+y)\right] + \left[k(c + y) - k(c)\right]
