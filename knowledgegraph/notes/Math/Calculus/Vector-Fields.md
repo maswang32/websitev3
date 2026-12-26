@@ -9,7 +9,7 @@ $$
 
 The velocity $\frac{d \mathbf{x}}{dt}$ is defined by a vector field $\mathbf{v}(\mathbf{x}(t))$ called the velocity field.
 
-At any moment, the point $\mathbf{x}$ is moving in the direction given by the velocity field evaluated at its current location.
+At any moment, the point $\mathbf{x}$ is moving in the direction and speed given by the velocity field evaluated at its current location.
 
 ## Particle Analogy
 Imagine dropping a particle in an n-dimensional pool with different currents at each location.
