@@ -20,5 +20,12 @@ We make two assumptions:
 
 Suppose we would like to model the way that this particle moves over time. We can use Equation (1), where $\mathbf{x}(t)$ is the particle's location and $\mathbf{v}(\mathbf{x}(t))$ is the current.
 
+## Time-Varying Velocity Fields
+The velocity field itself may change with time. For instance, in the above analogy, we can relax the assumption that the currents are stationary. In this case we get a time-varying velocity field:
+
+$$
+\frac{d \mathbf{x}}{dt} = \mathbf{v}(\mathbf{x}(t), t)
+$$
+
 
 Last Reviewed: 12/26/26
