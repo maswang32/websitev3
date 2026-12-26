@@ -24,8 +24,16 @@ Suppose we would like to model the way that this particle moves over time. We ca
 The velocity field itself may change with time. For instance, in the above analogy, we can relax the assumption that the currents are stationary. In this case we get a time-varying velocity field:
 
 $$
-\frac{d \mathbf{x}}{dt} = \mathbf{v}(\mathbf{x}(t), t)
+\frac{d \mathbf{x}}{dt} = \mathbf{v}(\mathbf{x}(t), t) \tag{2}
 $$
+
+## Solution
+A solution to the Equation (2) is a curve $\mathbf{x}(t)$ that satisfies equation (2). In other words, $\mathbf{x}(t)$ is such that its velocity $\frac{d \mathbf{x}}{dt}$ is equal to $\mathbf{v}(\mathbf{x}(t), t)$.
+
+The ODE has infinitely many solutions: one for each starting location.
+
+However, given a starting point $\mathbf{x}(t_0) = \mathbf{x}_0$, there is a unique solution.
+
 
 
 Last Reviewed: 12/26/26
