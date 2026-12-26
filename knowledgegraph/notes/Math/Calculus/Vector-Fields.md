@@ -40,5 +40,6 @@ You can find the solution by starting at the initial point and moving according 
 In this case:
 1. The ODE has infinitely many solutions: one for each starting location.
 2. Two different solutions (trajectories) cannot cross the same point at the same time. Knowing the position of a particle $\mathbf{x}$ at a given time $t$ determines the rest of the trajectory, both before and after $t$. Thus, if two different trajectories cross, they are actually the same trajectory.
+3. This also implies that the ODE is invertible, you can find the starting point from the ending point.
 
 Last Reviewed: 12/26/26
