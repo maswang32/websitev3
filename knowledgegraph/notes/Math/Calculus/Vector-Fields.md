@@ -30,10 +30,13 @@ $$
 ## Solution
 A solution to the Equation (2) is a curve $\mathbf{x}(t)$ that satisfies equation (2). In other words, $\mathbf{x}(t)$ is such that its velocity $\frac{d \mathbf{x}}{dt}$ is equal to $\mathbf{v}(\mathbf{x}(t), t)$.
 
+You can think of a solution to the ODE as a valid path for the point $\mathbf{x}$ (or the particle) to take.
+
 The ODE has infinitely many solutions: one for each starting location.
 
 However, given a starting point $\mathbf{x}(t_0) = \mathbf{x}_0$, there is a unique solution.
 
+You can find the solution by starting at the initial point and moving according to the vector field.
 
 
 Last Reviewed: 12/26/26
