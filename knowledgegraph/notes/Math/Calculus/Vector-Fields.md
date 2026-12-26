@@ -32,11 +32,13 @@ A solution to the Equation (2) is a curve $\mathbf{x}(t)$ that satisfies equatio
 
 You can think of a solution to the ODE as a valid path for the point $\mathbf{x}$ (or the particle) to take.
 
-The ODE has infinitely many solutions: one for each starting location.
-
-However, given a starting point $\mathbf{x}(t_0) = \mathbf{x}_0$, there is a unique solution.
+## Theorem
+If $\mathbf{v}$ is Lipschitz in $\mathbf{x}$, then for every initial point $\mathbf{x}(t_0) = \mathbf{x}_0$, there is a unique solution (a unique trajectory).
 
 You can find the solution by starting at the initial point and moving according to the vector field.
 
+In this case:
+1. The ODE has infinitely many solutions: one for each starting location.
+2. Two different solutions (trajectories) cannot cross the same point at the same time. Knowing the position of a particle $\mathbf{x}$ at a given time $t$ determines the rest of the trajectory, both before and after $t$. Thus, if two different trajectories cross, they are actually the same trajectory.
 
 Last Reviewed: 12/26/26
