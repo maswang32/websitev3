@@ -32,7 +32,7 @@ A solution to the Equation (2) is a curve $\mathbf{x}(t)$ that satisfies equatio
 
 You can think of a solution to the ODE as a valid path for the point $\mathbf{x}$ (or the particle) to take.
 
-## Theorem
+## Theorem - Lipschitz implies Uniqueness
 If $\mathbf{v}$ is Lipschitz in $\mathbf{x}$, then for every initial point $\mathbf{x}(t_0) = \mathbf{x}_0$, there is a unique solution (a unique trajectory).
 
 You can find the solution by starting at the initial point and moving according to the vector field.
@@ -41,5 +41,63 @@ In this case:
 1. The ODE has infinitely many solutions: one for each starting location.
 2. Two different solutions (trajectories) cannot cross the same point at the same time. Knowing the position of a particle $\mathbf{x}$ at a given time $t$ determines the rest of the trajectory, both before and after $t$. Thus, if two different trajectories cross, they are actually the same trajectory.
 3. This also implies that the ODE is invertible, you can find the starting point from the ending point.
+
+
+# Div, Grad, Curl
+## Div
+### Definition
+$$
+\operatorname{div} F = \nabla \cdot F = \sum_{i=1}^d \frac{\partial F_i}{\partial x_i}(\mathbf{x})
+$$
+For instance, if the vector field is 2D
+$$
+= \frac{\partial F_1}{\partial x_1} + \frac{\partial F_2}{\partial x_2}
+$$
+
+### Intuition
+The divergence of a vector field at a point $\mathbf{x}$ measures the **net outflow** per unit volume at $\mathbf{x}$.
+
+
+#### 1D Case
+Suppose we have a 1D vector field. 
+At a point $\mathbf{x}$, it looks like this:
+
+**Example 1**
+$$
+-> \mathbf{x} --> 
+$$
+1. The derivative is positive, since the arrows are getting longer (the current is getting stronger) at the point $\mathbf{x}$.
+2. Thus, the divergence in this case is also positive.
+3. Also observe that there is a positive **net outflow** at the point $\mathbf{x}$: there is more arrow leaving $\mathbf{x}$ than entering.
+
+**Example 2**
+$$
+--> \mathbf{x} -> 
+$$
+1. The derivative is negative
+2. The divergence is negative
+3. There is a **net inflow** into the point $\mathbf{x}$.
+
+
+**Example 3**
+$$
+<-- \mathbf{x} <-
+$$
+1. This is the first example, just flipped.
+2. The derivative is still positive.
+    1. The vector is getting shorter when we read it from left to right
+    2. But the vector is also pointing in the negative direction, and shorter = less negative = positive derivative.
+3. Thus, the div is positive.
+4. There is a **net outflow** to the point $\mathbf{x}$.
+
+
+**Example 4**
+$$
+<- \mathbf{x} <--
+$$
+1. This is the second example, just flipped.
+2. The derivative is still negative.
+3. Thus, the div is negative.
+4. There is a **net inflow** to the point $\mathbf{x}$.
 
 Last Reviewed: 12/26/26
