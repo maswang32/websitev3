@@ -236,4 +236,6 @@ $$
 \boxed{\operatorname{div} (g \mathbf{F}) (\mathbf{x}) = \nabla g(\mathbf{x}) \cdot \mathbf{F}(\mathbf{x}) + g(\mathbf{x}) \operatorname{div} \mathbf{F} (\mathbf{x})} 
 $$
 
+## Curl
+
 Last Reviewed: 12/26/26
