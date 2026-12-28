@@ -54,8 +54,42 @@ $$
 = \frac{\partial F_1}{\partial x_1} + \frac{\partial F_2}{\partial x_2}
 $$
 
+The divergence of a vector field at a point $\mathbf{x}$ measures the **net outflow** per unit volume for a tiny box centered around $\mathbf{x}$.
+
+A *source* is where the divergence is positive, a *sink* is where it is negative.
+
+### Examples
+#### Postive Divergence
+$$
+\mathbf{F}(\mathbf{x}) = (x_1, x_2)
+$$
+Divergence is $2$. Every point is a source.
+
+![example 1](vector-field-examples/example1.png)
+
+
+#### Zero Divergence
+$$
+\mathbf{F}(\mathbf{x}) = (-x_2, x_1)
+$$
+This is a pure rotation:
+![example 1](vector-field-examples/example2.png)
+
+
+$$
+\mathbf{F}(\mathbf{x}) = (-x_1, x_2)
+$$
+Look at any point. Some of what comes in goes out in the same direction, and some of it spreads out.
+![example 3](vector-field-examples/example3.png)
+
+
+$$
+\mathbf{F}(\mathbf{x}) = (x_2, x_1)
+$$
+Another example with 0 divergence:
+![example 4](vector-field-examples/example4.png)
+
 ### Intuition
-The divergence of a vector field at a point $\mathbf{x}$ measures the **net outflow** per unit volume at $\mathbf{x}$.
 
 
 #### 1D Case
