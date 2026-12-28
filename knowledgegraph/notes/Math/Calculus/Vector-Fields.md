@@ -184,8 +184,22 @@ Which is the divergence.
 
 Notes:
 1. The net outflow does not depend on how large the vectors in the field are, but rather how much they change at the point $\mathbf{x}$. A uniform vector field can have large vectors, but no net outflow anywhere.
-2. 
+2. The divergence is the trace of the Jacobian matrix
 
+#### Divergence of a scalar function times a vector field
+Let $\mathbf{F} : \mathbb{R}^n \rightarrow \mathbb{R}^n$ be a vector field, and $p: \mathbb{R}^n \rightarrow \mathbb{R}$ be a scalar-valued function.
 
+Then consider
+$$
+\operatorname{div} (g \mathbf{F}) = \sum_{i=1}^d \frac{\partial g F_i}{\partial x_i} (\mathbf{x})
+$$
+Using the product rule on each term in the sum:
+$$
+= \sum_{i=1}^d F_i(\mathbf{x})\frac{\partial g}{\partial x_i} + g(\mathbf{x}) \frac{\partial F_i}{\partial x_i}
+$$
+
+$$
+\boxed{\operatorname{div} (g \mathbf{F}) (\mathbf{x}) = \nabla g(\mathbf{x}) \cdot \mathbf{F}(\mathbf{x}) + g(\mathbf{x}) \operatorname{div} \mathbf{F} (\mathbf{x})} 
+$$
 
 Last Reviewed: 12/26/26
