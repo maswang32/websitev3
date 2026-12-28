@@ -47,7 +47,7 @@ In this case:
 ## Div
 ### Definition
 $$
-\operatorname{div} F = \nabla \cdot F = \sum_{i=1}^d \frac{\partial F_i}{\partial x_i}(\mathbf{x})
+\operatorname{div} \mathbf{F} = \nabla \cdot \mathbf{F} = \sum_{i=1}^d \frac{\partial F_i}{\partial x_i}(\mathbf{x})
 $$
 For instance, if the vector field is 2D
 $$
@@ -99,5 +99,93 @@ $$
 2. The derivative is still negative.
 3. Thus, the div is negative.
 4. There is a **net inflow** to the point $\mathbf{x}$.
+
+
+#### 2D and n-dimensional case
+Suppose we have a two-dimensional vector field $\mathbf{F}$.
+
+Let us draw a tiny box around $\mathbf{x}$ with side length $h$.
+```
+         ^
+         |
+    ------------
+    |          |
+--> |    x     | --->
+    |          |
+    ------------
+         ^
+         |
+         |
+```
+
+The amount flowing out on the right side:
+$$
+\text{Right Outflow} \approx h \cdot F_1(x_1 + \frac{h}{2}, x_2)
+$$ 
+Note two things:
+1. We only consider the $F_1$ component of the vector field, since the $F_2$ component runs parallel to the box's right face.
+2. This is why the formula for divergence does not have any cross terms (e.g. $\frac{\partial F_1}{\partial x_2}$).
+3. Since $h$ is small, we do not have to  consider variations in the vector field along the right face.
+
+Amount flowing out on the top:
+$$
+\text{Top Outflow} \approx h \cdot F_2(x_1, x_2 + \frac{h}{2})
+$$
+Amount flowing in on the left side:
+$$
+\text{Left Inflow} \approx h \cdot F_1(x_1 - \frac{h}{2}, x_2)
+$$ 
+Amount flowing in on the bottom:
+$$
+\text{Bottom Inflow} \approx h \cdot F_2(x_1, x_2 - \frac{h}{2})
+$$
+Net outflow:
+$$
+\text{Net outflow} = \text{Out} - \text{In}
+$$
+$$
+= \text{Right Outflow} + \text{Top Outflow} - \text{Left Inflow} - \text{Bottom Inflow}
+$$
+$$
+= \left[\text{Right Outflow} - \text{Left Inflow}\right] + \left[\text{Top Outflow} - \text{Bottom Inflow}\right]
+$$
+
+$$
+= \left[ h \cdot F_1(x_1 + \frac{h}{2}, x_2) - h \cdot F_1(x_1 - \frac{h}{2}, x_2)\right] + 
+\left[ h \cdot F_2(x_1, x_2 + \frac{h}{2}) - h \cdot F_2(x_1, x_2 - \frac{h}{2})\right]
+$$
+Now to compute the net outflow per unit area, we divide by the area of the box $h^2$:
+
+$$
+\frac{\text{Net Outflow}}{\text{Area}}
+= \frac{ h \cdot F_1(x_1 + \frac{h}{2}, x_2) - h \cdot F_2(x_1 - \frac{h}{2}, x_2)}{h^2}
++ \frac{ h \cdot F_2(x_1, x_2 + \frac{h}{2}) - h \cdot F_2(x_1, x_2 - \frac{h}{2})}{h^2}
+$$
+$$
+= \frac{F_1(x_1 + \frac{h}{2}, x_2) - F_1(x_1 - \frac{h}{2}, x_2)}{h}
++ \frac{F_2(x_1, x_2 + \frac{h}{2}) - F_2(x_1, x_2 - \frac{h}{2})}{h}
+$$
+
+Now, take the limit as $h \rightarrow 0$:
+$$
+\lim_{h \rightarrow 0}\frac{\text{Net Outflow}}{\text{Area}}
+
+= \lim_{h \rightarrow 0}\frac{F_1(x_1 + \frac{h}{2}, x_2) - F_1(x_1 - \frac{h}{2}, x_2)}{h}
++ \lim_{h \rightarrow 0}\frac{F_2(x_1, x_2 + \frac{h}{2}) - F_2(x_1, x_2 - \frac{h}{2})}{h}
+$$
+Recalling that we can split the limit of a sum into the sum of a limit.
+$$
+\boxed{
+= \frac{\partial F_1}{d x_1} +
+\frac{\partial F_2}{d x_2}
+}
+$$
+Which is the divergence.
+
+Notes:
+1. The net outflow does not depend on how large the vectors in the field are, but rather how much they change at the point $\mathbf{x}$. A uniform vector field can have large vectors, but no net outflow anywhere.
+2. 
+
+
 
 Last Reviewed: 12/26/26
