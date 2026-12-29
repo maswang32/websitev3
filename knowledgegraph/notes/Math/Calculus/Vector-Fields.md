@@ -157,9 +157,9 @@ $$
 \text{Right Outflow} \approx h \cdot F_1(x_1 + \frac{h}{2}, x_2)
 $$ 
 Note two things:
-1. We only consider the $F_1$ component of the vector field, since the $F_2$ component runs parallel to the box's right face.
-2. This is why the formula for divergence does not have any cross terms (e.g. $\frac{\partial F_1}{\partial x_2}$).
-3. Since $h$ is small, we do not have to  consider variations in the vector field along the right face.
+1. We only consider the $F_1$ component of the vector field, since the $F_2$ component runs parallel to the box's right face. We illustrate tihs on the diagram, the arrows are meant to indicate the components of the vector field crossing through the box's faces.
+3. This is why the formula for divergence does not have any cross terms (e.g. $\frac{\partial F_1}{\partial x_2}$).
+4. Since $h$ is small, we do not have to  consider variations in the vector field along the right face.
 
 Amount flowing out on the top:
 $$
@@ -237,5 +237,7 @@ $$
 $$
 
 ## Curl
-
+$$
+\operatorname{curl} \mathbf{F} = \frac{\partial F_2}{\partial x_1} - \frac{\partial F_1}{\partial x_2}
+$$
 Last Reviewed: 12/26/26
