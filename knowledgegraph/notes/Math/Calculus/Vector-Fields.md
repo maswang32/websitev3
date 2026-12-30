@@ -382,5 +382,7 @@ If $\mathbf{F}$ has zero curl everywhere, and the region has **no holes**, then 
 
 If there are holes, zero curl does not mean conservative. For instance, curl example 3 has curl 0 everywhere except the origin, yet going in a closed loop around the origin accumulates work.
 
+Curl is related to conservative vector fields, since the curl at a location is really a line integral over a tiny loop centered around that location.
+
 
 Last Reviewed: 12/26/26
