@@ -259,36 +259,36 @@ We want to compute the angular rotation (radians per second) of this cross, as t
 
 Let $r$ be the length of one of the four arms of the cross.
 
-If there was just the bottom arm, the velocity at bottom paddle would be:
+If there was just the bottom arm (and it was pinned at $\mathbf{x}$), the velocity at bottom paddle would be:
 $$
 v_{\text{bottom}} = F_1(x_1, x_2 - r)
 $$
-Since it would match the velocity of the vector field there, in the component perpendicular to the paddle. The angular velocity would be:
+Since it would match the velocity of the vector field there, in the component perpendicular to the arm. The angular velocity would be:
 $$
 \omega_{\text{bottom}} = \frac{F_1(x_1, x_2 - r)}{r}
 $$
 
 Since there are four paddles, the overall angular velocity is:
 $$
-\omega = \omega_{\text{bottom}} + \omega_{\text{top}} + \omega_{\text{left}} + \omega_{\text{right}} 
+\omega = \frac{\omega_{\text{bottom}} + \omega_{\text{top}} + \omega_{\text{left}} + \omega_{\text{right}}}{4} 
 $$
 
 $$
-= \frac{F_1(x_1, x_2 - r) - F_1(x_1, x_2 + r) - F_2(x_1 - r, x_2) + F_2(x_1 + r, x_2)}{r}
+= \frac{F_1(x_1, x_2 - r) - F_1(x_1, x_2 + r) - F_2(x_1 - r, x_2) + F_2(x_1 + r, x_2)}{4r}
 $$
 
 $$
-= \frac{F_2(x_1 + r, x_2) - F_2(x_1 - r, x_2)}{r} - \frac{F_1(x_1, x_2 + r)-F_1(x_1, x_2 - r)}{r}
+= \frac{F_2(x_1 + r, x_2) - F_2(x_1 - r, x_2)}{4r} - \frac{F_1(x_1, x_2 + r)-F_1(x_1, x_2 - r)}{4r}
 $$
 Taking the limit as $r \rightarrow 0$:
 $$
-= 2 * \left(\frac{\partial F_2}{\partial x_1} - \frac{\partial F_1}{\partial x_2}\right)
+= \frac{1}{2} \left(\frac{\partial F_2}{\partial x_1} - \frac{\partial F_1}{\partial x_2}\right)
 $$
 $$
-= 2 \operatorname{curl} \mathbf{F}
+= \frac{1}{2} \operatorname{curl} \mathbf{F}
 $$
 
-Thus, the curl is 2 times the angular velocity of an infinitesimally small cross with paddles attached to it. 
+Thus, the curl is half the angular velocity of an infinitesimally small cross with paddles attached to it. 
 
 The curl basically tells us if we dropped a cross into the vector field at a given point, how fast it would spin.
 
