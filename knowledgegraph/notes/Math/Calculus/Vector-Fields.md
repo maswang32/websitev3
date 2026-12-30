@@ -221,7 +221,7 @@ Notes:
 2. The divergence is the trace of the Jacobian matrix
 
 #### Divergence of a scalar function times a vector field
-Let $\mathbf{F} : \mathbb{R}^n \rightarrow \mathbb{R}^n$ be a vector field, and $p: \mathbb{R}^n \rightarrow \mathbb{R}$ be a scalar-valued function.
+Let $\mathbf{F} : \mathbb{R}^n \rightarrow \mathbb{R}^n$ be a vector field, and $g: \mathbb{R}^n \rightarrow \mathbb{R}$ be a scalar-valued function.
 
 Then consider
 $$
@@ -288,7 +288,7 @@ $$
 = \frac{1}{2} \operatorname{curl} \mathbf{F}
 $$
 
-Thus, the curl is half the angular velocity of an infinitesimally small cross with paddles attached to it. 
+Thus, the curl is twice the angular velocity of an infinitesimally small cross with paddles attached to it. 
 
 The curl basically tells us if we dropped a cross into the vector field at a given point, how fast it would spin.
 
