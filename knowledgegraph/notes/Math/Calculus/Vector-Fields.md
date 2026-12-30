@@ -237,7 +237,59 @@ $$
 $$
 
 ## Curl
+### Definition
+The curl of a 2D vector field is:
 $$
 \operatorname{curl} \mathbf{F} = \frac{\partial F_2}{\partial x_1} - \frac{\partial F_1}{\partial x_2}
 $$
+
+### Intuition
+Imagine dropping a massless cross into the vector field with four little paddles at each tip:
+```
+      <---
+        o 
+        |      ^
+  | o---x---o  |
+  v     |
+        o
+       -->
+
+```
+We want to compute the angular rotation (radians per second) of this cross, as the size of the cross goes to zero.
+
+Let $r$ be the length of one of the four arms of the cross.
+
+If there was just the bottom arm, the velocity at bottom paddle would be:
+$$
+v_{\text{bottom}} = F_1(x_1, x_2 - r)
+$$
+Since it would match the velocity of the vector field there, in the component perpendicular to the paddle. The angular velocity would be:
+$$
+\omega_{\text{bottom}} = \frac{F_1(x_1, x_2 - r)}{r}
+$$
+
+Since there are four paddles, the overall angular velocity is:
+$$
+\omega = \omega_{\text{bottom}} + \omega_{\text{top}} + \omega_{\text{left}} + \omega_{\text{right}} 
+$$
+
+$$
+= \frac{F_1(x_1, x_2 - r) - F_1(x_1, x_2 + r) - F_2(x_1 - r, x_2) + F_2(x_1 + r, x_2)}{r}
+$$
+
+$$
+= \frac{F_2(x_1 + r, x_2) - F_2(x_1 - r, x_2)}{r} - \frac{F_1(x_1, x_2 + r)-F_1(x_1, x_2 - r)}{r}
+$$
+Taking the limit as $r \rightarrow 0$:
+$$
+= 2 * \left(\frac{\partial F_2}{\partial x_1} - \frac{\partial F_1}{\partial x_2}\right)
+$$
+$$
+= 2 \operatorname{curl} \mathbf{F}
+$$
+
+Thus, the curl is 2 times the angular velocity of an infinitesimally small cross with paddles attached to it. 
+
+The curl basically tells us if we dropped a cross into the vector field at a given point, how fast it would spin.
+
 Last Reviewed: 12/26/26
