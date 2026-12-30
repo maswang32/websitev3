@@ -339,4 +339,29 @@ $$
 $$
 since the order of partial derivatives doesn't matter.
 
+# Conservative Vector Fields
+## Definition
+A vector field is conservative if there exists a function $\phi$ that, for any points $\mathbf{a}$, $\mathbf{b}$, and any curve between those points $C$, the line integral:
+$$
+\int_C \mathbf{F}(\mathbf{x}) \cdot \mathbf{dx} = \phi(\mathbf{b}) - \phi(\mathbf{a})
+$$
+- if $\mathbf{F}$ is a force field, this line integral is the work done by the vector field if we travel along $C$.
+- $\phi$ is called the **potential**.
+
+Also, by the fundamental theorem of calculus,
+
+$$
+\nabla \phi = \mathbf{F}
+$$
+
+## Equivalent Definitions
+- $\mathbf{F}$ is conservative if and only if it is the gradient of some scalar function $\phi$.
+- $\mathbf{F}$ is conservative if and only if the line integral over any closed loop is zero.
+
+## Theorems
+If $\mathbf{F}$ has zero curl everywhere, and the region has **no holes**, then the vector field is conservative.
+
+If there are holes, zero curl does not mean conservative. For instance, curl example 3 has curl 0 everywhere except the origin, yet going in a closed loop around the origin accumulates work.
+
+
 Last Reviewed: 12/26/26
