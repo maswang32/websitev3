@@ -27,9 +27,9 @@ This falls apart when we consider basic cases. For instance, if $p_X = \mathcal{
 ### Actual Approach
 Instead, lets us return to the definition of probabilty density, and consider the probability mass in a tiny region (ball) around $\mathbf{x}$.
 
-When we apply the transformation $T$, this ball spreads out by a factor of $\operatorname{det}(J_T(\mathbf{x}))$. This is because $J_T$ approximates $T$ locally, and its determinant is the factor by which $J_T$ stretches space (see notes on determinants).
+When we apply the transformation $T$, this ball spreads out by a factor of $|\operatorname{det}(J_T(\mathbf{x}))|$. This is because $J_T$ approximates $T$ locally, and its determinant is the factor by which $J_T$ stretches space (see notes on determinants).
 
-Since this ball is stretched by a factor of $\operatorname{det}(J_T(\mathbf{x}))$, the density is diulated by a factor of $\frac{1}{\operatorname{det}(J_T(\mathbf{x}))}$. This gives us the factor in the formula.
+Since this ball is stretched by a factor of $|\operatorname{det}(J_T(\mathbf{x}))|$, the density is diulated by a factor of $\frac{1}{|\operatorname{det}(J_T(\mathbf{x}))|}$. This gives us the factor in the formula.
 
 
 Last Reviewed 12/30/26
