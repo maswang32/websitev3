@@ -225,11 +225,11 @@ Let $\mathbf{F} : \mathbb{R}^n \rightarrow \mathbb{R}^n$ be a vector field, and 
 
 Then consider
 $$
-\operatorname{div} (g \mathbf{F}) (\mathbf{x}) = \sum_{i=1}^d \frac{\partial g F_i}{\partial x_i} (\mathbf{x})
+\operatorname{div} (g \mathbf{F}) (\mathbf{x}) = \sum_{i=1}^n \frac{\partial g F_i}{\partial x_i} (\mathbf{x})
 $$
 Using the product rule on each term in the sum:
 $$
-= \sum_{i=1}^d F_i(\mathbf{x})\frac{\partial g}{\partial x_i} (\mathbf{x}) + g(\mathbf{x}) \frac{\partial F_i}{\partial x_i} (\mathbf{x})
+= \sum_{i=1}^n F_i(\mathbf{x})\frac{\partial g}{\partial x_i} (\mathbf{x}) + g(\mathbf{x}) \frac{\partial F_i}{\partial x_i} (\mathbf{x})
 $$
 
 $$
