@@ -292,6 +292,8 @@ Thus, the curl is twice the angular velocity of an infinitesimally small cross w
 
 The curl basically tells us if we dropped a cross into the vector field at a given point, how fast it would spin.
 
+#### Circulation
+We can also think of the curl as a measurement of the vector field circulating counterclockwise around the boxes edges, divided by the area of the box.
 
 ### Examples:
 $$
