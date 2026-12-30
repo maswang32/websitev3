@@ -317,4 +317,26 @@ $$
 ![curl 4](vector-field-examples/curl4.png)
 No curl on this one either.
 
+
+### Curl of a gradient field is zero
+Suppose a vector field $\mathbf{F}$ is equal to the gradient of a scalar function $\phi$, in other words, $\mathbf{F} = \nabla \phi$ for some $\phi$.
+
+Then 
+$$
+F_1 = \frac{\partial \phi}{\partial x_1}
+$$
+$$
+F_2 = \frac{\partial \phi}{\partial x_2}
+$$
+$$
+\operatorname{curl} \mathbf{F} = \frac{\partial F_2}{\partial x_1} - \frac{\partial F_1}{\partial x_2} 
+$$
+$$
+= \frac{\partial}{\partial x_1} \frac{\partial \phi}{\partial x_2} - \frac{\partial}{\partial x_2} \frac{\partial \phi}{\partial x_1}
+$$ 
+$$
+= 0
+$$
+since the order of partial derivatives doesn't matter.
+
 Last Reviewed: 12/26/26
