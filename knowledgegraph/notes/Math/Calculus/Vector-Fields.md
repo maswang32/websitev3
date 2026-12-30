@@ -220,7 +220,7 @@ Notes:
 1. The net outflow does not depend on how large the vectors in the field are, but rather how much they change at the point $\mathbf{x}$. A uniform vector field can have large vectors, but no net outflow anywhere.
 2. The divergence is the trace of the Jacobian matrix
 
-#### Divergence of a scalar function times a vector field
+### Divergence of a scalar function times a vector field
 Let $\mathbf{F} : \mathbb{R}^n \rightarrow \mathbb{R}^n$ be a vector field, and $g: \mathbb{R}^n \rightarrow \mathbb{R}$ be a scalar-valued function.
 
 Then consider
@@ -383,5 +383,24 @@ If there are holes, zero curl does not mean conservative. For instance, curl exa
 
 Curl is related to conservative vector fields, since the curl at a location is really a line integral over a tiny loop centered around that location, divided by its area.
 
+
+# Flux/Continuity Equation
+## Flux
+Suppose we have a scalar-valued density function $\rho(\mathbf{x}, t)$, indicating the amount of mass (or quantity of particles) are at a given location and time.
+
+Also suppose we have a velocity field $\mathbf{v}(\mathbf{x},t)$, which indicates how each unit of mass or particle moves.
+
+Multiplying the density with the velocity (number of particles times how each particle moves) gives us the **flux**, a vector field telling us, at any given point, which direction mass is moving in, and how much.
+
+$$
+\mathbf{J} = \rho \mathbf{v}
+$$
+
+## Continuity Equation
+Since the divergence of a vector field tells us the net outflow at a particular location (and time), the divergence of the flux tells us the net outflow of mass at a given position and time:
+
+$$
+\frac{\partial \rho}{\partial t} = - \operatorname{div} \rho \mathbf{v}
+$$
 
 Last Reviewed: 12/26/26
