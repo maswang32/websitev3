@@ -353,6 +353,9 @@ We can think of the curl as the part of the matrix where $i > j$. It is not call
 
 When $\mathbf{F} = \nabla \phi$, the Jacobian of $\mathbf{F}$ is zero (it is equal to the Hessian of $\phi$, which is symmetric). Then all these antisymmetric entries are all zero, and we can think of the vector field $\mathbf{F}$ as curl-free.
 
+## Comparison to Div
+While $\operatorname{div}$ always uses only the derivatives on the diagonal of $\mathbf{F}$'s Jacobian, $\operatorname{curl}$ always uses only the off-diagonal cross derivatives.
+
 # Conservative Vector Fields
 ## Definition
 A vector field is conservative if there exists a function $\phi$ that, for any points $\mathbf{a}$, $\mathbf{b}$, and any curve between those points $C$, the line integral:
