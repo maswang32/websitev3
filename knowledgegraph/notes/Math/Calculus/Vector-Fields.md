@@ -65,7 +65,7 @@ $$
 $$
 Divergence is $2$. Every point is a source.
 
-![example 1](vector-field-examples/example1.png)
+![div 1](vector-field-examples/div1.png)
 
 
 #### Zero Divergence
@@ -73,21 +73,21 @@ $$
 \mathbf{F}(\mathbf{x}) = (-x_2, x_1)
 $$
 This is a pure rotation:
-![example 1](vector-field-examples/example2.png)
+![div 1](vector-field-examples/div2.png)
 
 
 $$
 \mathbf{F}(\mathbf{x}) = (-x_1, x_2)
 $$
 Look at any point. Some of what comes in goes out in the same direction, and some of it spreads out.
-![example 3](vector-field-examples/example3.png)
+![div 3](vector-field-examples/div3.png)
 
 
 $$
 \mathbf{F}(\mathbf{x}) = (x_2, x_1)
 $$
 Another example with 0 divergence:
-![example 4](vector-field-examples/example4.png)
+![div 4](vector-field-examples/div4.png)
 
 ### Intuition
 
@@ -291,5 +291,30 @@ $$
 Thus, the curl is twice the angular velocity of an infinitesimally small cross with paddles attached to it. 
 
 The curl basically tells us if we dropped a cross into the vector field at a given point, how fast it would spin.
+
+
+### Examples:
+$$
+\mathbf{F}(\mathbf{x}) = (-x_2, x_1)
+$$
+![curl 1](vector-field-examples/curl1.png)
+This vector field has curl 2 everywhere.
+$$
+\mathbf{F}(\mathbf{x}) = (x_2, 0)
+$$
+![curl 2](vector-field-examples/curl2.png)
+This vector field has curl -1.
+
+$$
+\mathbf{F}(\mathbf{x}) = \left(\frac{-x_2}{x_1^2 + x_2^2}, \frac{x_1}{x_1^2 + x_2^2}\right)
+$$
+![curl 3](vector-field-examples/curl3.png)
+Although the vector field looks like it curls, it has curl 0 (except at the origin). At any point, the arrows appear to curl  counterclockwise, but since the outer arrows are smaller than the inner arrows, the tiny cross does not rotate.
+
+$$
+\mathbf{F}(\mathbf{x}) = (x_1, x_2)
+$$
+![curl 4](vector-field-examples/curl4.png)
+No curl on this one either.
 
 Last Reviewed: 12/26/26
