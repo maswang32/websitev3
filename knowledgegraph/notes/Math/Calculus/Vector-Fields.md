@@ -343,7 +343,7 @@ since the order of partial derivatives doesn't matter.
 
 ### Curl generalization to higher dimensions
 - The curl of a 2D vector field is a scalar quantity.
-- In $n$ dimensions, there is a general idea of curl, which is a vector.
+- In $n$ dimensions, there is a general idea of curl.
 - Rotation occurs in a 2D plane. In $n$ dimensions, there are $\binom{n}{2}$ coordinate planes against which to rotate. So we can think of the curl as $\binom{n}{2}$ unique numbers.
 
 What are these $\binom{n}{2}$ numbers? Consider the antisymmetric part of the Jacobian matrix of $\mathbf{F}$:
@@ -352,7 +352,7 @@ $$
 $$
 We can think of the curl as this anti-symmetric matrix. The  $\binom{n}{2}$ unique numbers are the part of the matrix where $i > j$. It is not called the curl, but it is like the curl. 
 
-When $\mathbf{F} = \nabla \phi$, the Jacobian of $\mathbf{F}$ is symmetric (it is equal to the Hessian of $\phi$, which is symmetric). Then all these antisymmetric entries are all zero, and we can think of the vector field $\mathbf{F}$ as curl-free.
+When $\mathbf{F} = \nabla \phi$, the Jacobian of $\mathbf{F}$ is symmetric (it is equal to the Hessian of $\phi$, which is symmetric). Then all these antisymmetric entries are zero, and we can think of the vector field $\mathbf{F}$ as curl-free.
 
 ## Comparison to Div
 While $\operatorname{div}$ always uses only the derivatives on the diagonal of $\mathbf{F}$'s Jacobian, $\operatorname{curl}$ always uses only the off-diagonal cross derivatives.
@@ -381,7 +381,7 @@ If $\mathbf{F}$ has zero curl everywhere, and the region has **no holes**, then 
 
 If there are holes, zero curl does not mean conservative. For instance, curl example 3 has curl 0 everywhere except the origin, yet going in a closed loop around the origin accumulates work.
 
-Curl is related to conservative vector fields, since the curl at a location is really a line integral over a tiny loop centered around that location.
+Curl is related to conservative vector fields, since the curl at a location is really a line integral over a tiny loop centered around that location, divided by its area.
 
 
 Last Reviewed: 12/26/26
