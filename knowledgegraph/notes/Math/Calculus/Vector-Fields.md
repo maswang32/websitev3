@@ -339,6 +339,20 @@ $$
 $$
 since the order of partial derivatives doesn't matter.
 
+### Curl generalization to higher dimensions
+- The curl of a 2D vector field is a scalar quantity.
+- In $n$ dimensions, there is a general idea of curl, which is a vector.
+- Rotation occurs in a 2D plane. In $n$ dimensions, there are $\binom{n}{2}$ coordinate planes against which to rotate. So we can think of the curl as an $\binom{n}{2}$-dimensional vector.
+
+
+What are these $\binom{n}{2}$ numbers? Consider the antisymmetric part of the Jacobian matrix of $\mathbf{F}$:
+$$
+(J - J^T)_{ij} = \frac{\partial F_i}{\partial x_j} - \frac{\partial F_j}{\partial x_i} 
+$$
+We can think of the curl as the part of the matrix where $i > j$. It is not called the curl, but it is like the curl. 
+
+When $\mathbf{F} = \nabla \phi$, the Jacobian of $\mathbf{F}$ is zero (it is equal to the Hessian of $\phi$, which is symmetric). Then all these antisymmetric entries are all zero, and we can think of the vector field $\mathbf{F}$ as curl-free.
+
 # Conservative Vector Fields
 ## Definition
 A vector field is conservative if there exists a function $\phi$ that, for any points $\mathbf{a}$, $\mathbf{b}$, and any curve between those points $C$, the line integral:
